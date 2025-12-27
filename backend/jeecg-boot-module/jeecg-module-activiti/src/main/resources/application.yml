@@ -1,0 +1,29 @@
+#server:
+#  port: 7003
+#
+#spring:
+#  application:
+#    name: jeecg-activiti
+#  main:
+#    allow-circular-references: true
+#  profiles:
+#      active: '@profile.name@'
+#  config:
+#    import:
+#      - optional:nacos:jeecg.yaml
+#      - optional:nacos:jeecg-@profile.name@.yaml
+#  cloud:
+#    nacos:
+#      config:
+#        server-addr: '@config.server-addr@'
+#      discovery:
+#        server-addr: ${spring.cloud.nacos.config.server-addr}
+#
+
+#datasource:
+#  master:
+#    url: jdbc:mysql://10.99.99.183:3306/jeecg-energy?characterEncoding=UTF-8&useUnicode=true&useSSL=false&tinyInt1isBit=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
+#    username: root
+#    #123456
+#    password:  wmhb!#183
+#    driver-class-name: com.mysql.cj.jdbc.Driver

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.jeecg.modules.wmhb.mapper.TradeMapper">
+    <select id="rangeByTruckno" resultType="org.jeecg.modules.wmhb.entity.Trade">
+        SELECT * FROM Trade
+        WHERE truckno like concat('%', #{truckno}, '%') AND grossdatetime <![CDATA[ >= ]]> #{startTime} AND grossdatetime <![CDATA[ <= ]]> #{endTime}
+    </select>
+
+    <select id="garbageTypeData" resultType="org.jeecg.modules.wmhb.DTO.res.TradeGroupResDTO">
+        SELECT product, SUM(net) AS totalNet FROM Trade
+        WHERE grossdatetime <![CDATA[ >= ]]> #{startTime} AND grossdatetime <![CDATA[ <= ]]> #{endTime}
+        GROUP BY product
+    </select>
+</mapper>
