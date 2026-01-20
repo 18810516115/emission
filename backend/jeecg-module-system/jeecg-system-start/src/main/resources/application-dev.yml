@@ -151,8 +151,8 @@ spring:
         master:
           #url: jdbc:mysql://10.99.100.126:3306/wmqa?characterEncoding=UTF-8&useUnicode=true&useSSL=false&tinyInt1isBit=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
           url: jdbc:mysql://127.0.0.1:3306/emission?characterEncoding=UTF-8&useUnicode=true&useSSL=false&tinyInt1isBit=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
-          username: ywh
-          password: Ywh@9527
+          username: root
+          password: 64y7nudx
           driver-class-name: com.mysql.cj.jdbc.Driver
         # 多数据源配置
 #        mssql-weight:

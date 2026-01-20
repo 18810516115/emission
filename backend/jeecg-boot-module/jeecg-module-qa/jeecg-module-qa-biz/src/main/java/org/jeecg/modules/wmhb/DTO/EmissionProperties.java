@@ -2,7 +2,9 @@ package org.jeecg.modules.wmhb.DTO;
 
 import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.stereotype.Component;
 
+@Component
 @ConfigurationProperties(prefix = "emission")
 @Data
 public class EmissionProperties {

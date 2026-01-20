@@ -21,7 +21,7 @@ public class Historian {
 
     /**变量名称*/
     @Schema(description = "变量名称")
-    @Field("tag_name")
+    @Field("tag")
     private String tagName;
 
     /**中文名称*/
@@ -42,6 +42,7 @@ public class Historian {
     @JsonFormat(timezone = "GMT+8",pattern = "yyyy-MM-dd HH:mm:ss")
     @DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss")
     @Schema(description = "日期时间")
+    @Field("timestamp")
     private Date datetime;
 
     /**电厂期数*/

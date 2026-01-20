@@ -1,5 +1,6 @@
 package org.jeecg.modules.wmhb.service.impl;
 
+import org.apache.commons.lang.StringUtils;
 import org.jeecg.modules.wmhb.DTO.EmissionProperties;
 import org.jeecg.modules.wmhb.DTO.res.FactoryGroupResDTO;
 import org.jeecg.modules.wmhb.entity.Historian;
@@ -77,32 +78,26 @@ public class HistorianServiceImpl implements IHistorianService {
 //                    historianItem.setGroupName(tagsSecondList.get(0).getGroupname());
 //                }
 //            }
-            if(historianItem.getTagName().equals(emissionProperties.getNox())){
-                historianItem.setCnName("氮氧化物");
-            }
-            else if(historianItem.getTagName().equals(emissionProperties.getSo2())){
-                historianItem.setCnName("二氧化硫");
-            }
-            else if(historianItem.getTagName().equals(emissionProperties.getCo())){
-                historianItem.setCnName("一氧化碳");
-            }
-            else if(historianItem.getTagName().equals(emissionProperties.getDust())){
-                historianItem.setCnName("烟尘");
-            }
-            else if(historianItem.getTagName().equals(emissionProperties.getHcl())){
-                historianItem.setCnName("氯化氢");
-            }
-            else if(historianItem.getTagName().equals(emissionProperties.getScr())){
-                historianItem.setCnName("SCR蒸氨");
-            }
-            else if(historianItem.getTagName().equals(emissionProperties.getSoda())){
-                historianItem.setCnName("小苏打");
-            }
-            else if(historianItem.getTagName().equals(emissionProperties.getCao1())){
-                historianItem.setCnName("石灰1");
-            }
-            else if(historianItem.getTagName().equals(emissionProperties.getCao2())){
-                historianItem.setCnName("石灰2");
+            if(!StringUtils.isEmpty(historianItem.getTagName())) {
+                if (historianItem.getTagName().equals(emissionProperties.getNox())) {
+                    historianItem.setCnName("氮氧化物");
+                } else if (historianItem.getTagName().equals(emissionProperties.getSo2())) {
+                    historianItem.setCnName("二氧化硫");
+                } else if (historianItem.getTagName().equals(emissionProperties.getCo())) {
+                    historianItem.setCnName("一氧化碳");
+                } else if (historianItem.getTagName().equals(emissionProperties.getDust())) {
+                    historianItem.setCnName("烟尘");
+                } else if (historianItem.getTagName().equals(emissionProperties.getHcl())) {
+                    historianItem.setCnName("氯化氢");
+                } else if (historianItem.getTagName().equals(emissionProperties.getScr())) {
+                    historianItem.setCnName("SCR蒸氨");
+                } else if (historianItem.getTagName().equals(emissionProperties.getSoda())) {
+                    historianItem.setCnName("小苏打");
+                } else if (historianItem.getTagName().equals(emissionProperties.getCao1())) {
+                    historianItem.setCnName("石灰1");
+                } else if (historianItem.getTagName().equals(emissionProperties.getCao2())) {
+                    historianItem.setCnName("石灰2");
+                }
             }
         }
 
