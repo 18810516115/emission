@@ -9,7 +9,8 @@ export const columns: BasicColumn[] = [
     title: '分组名称',
     align: "center",
     dataIndex: 'groupName',
-    minWidth: 120
+    minWidth: 120,
+    ifShow: false
   },
   {
     title: '中文名称',
@@ -42,7 +43,8 @@ export const columns: BasicColumn[] = [
     align: "center",
     dataIndex: 'devname',
     ellipsis: true,
-    minWidth: 80
+    minWidth: 80,
+    ifShow: false
   },
 ];
 //查询数据
