@@ -343,3 +343,5 @@ my:
     url: http://10.99.102.15:18080/api/user/login
     username: ywh
     password: 25cec5d8
+  emission:
+    url: http://127.0.0.1:8001/api
