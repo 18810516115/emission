@@ -29,11 +29,12 @@ import org.jeecg.modules.system.model.SysLoginModel;
 import org.jeecg.modules.system.service.*;
 import org.jeecg.modules.system.service.impl.SysBaseApiImpl;
 import org.jeecg.modules.system.util.RandImageUtil;
+import org.jeecg.modules.system.vo.LiveUserVo;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-
+import org.springframework.beans.factory.annotation.Value;
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -69,6 +70,13 @@ public class LoginController {
 	private JeecgBaseConfig jeecgBaseConfig;
 
 	private final String BASE_CHECK_CODES = "qwertyuiplkjhgfdsazxcvbnmQWERTYUPLKJHGFDSAZXCVBNM1234567890";
+
+	@Value("${my.live.url}")
+	private String LiveLoginUrl;
+	@Value("${my.live.username}")
+	private String LiveUsername;
+	@Value("${my.live.password}")
+	private String LivePassword;
 
 	@Operation(summary = "登录接口")
 	@RequestMapping(value = "/login", method = RequestMethod.POST)
@@ -131,6 +139,11 @@ public class LoginController {
 		LoginUser loginUser = new LoginUser();
 		BeanUtils.copyProperties(sysUser, loginUser);
 		baseCommonService.addLog("用户名: " + username + ",登录成功！", CommonConstant.LOG_TYPE_1, null,loginUser);
+
+		// step.7 登录视频监控系统
+		//LiveUserVo liveUserVo = sysUserService.loginToLive(LiveLoginUrl, LiveUsername, Md5Util.md5Encode(LivePassword, "utf-8"));
+		//redisUtil.set(Md5Util.md5Encode("liveUser", "utf-8"), liveUserVo, 2 * 60 * 60);
+		//result.getResult().put("liveUser", liveUserVo);
 		return result;
 	}
 

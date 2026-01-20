@@ -41,9 +41,7 @@ import org.jeecg.modules.system.model.SysUserSysDepartModel;
 import org.jeecg.modules.system.service.ISysRoleIndexService;
 import org.jeecg.modules.system.service.ISysThirdAccountService;
 import org.jeecg.modules.system.service.ISysUserService;
-import org.jeecg.modules.system.vo.SysUserDepVo;
-import org.jeecg.modules.system.vo.SysUserPositionVo;
-import org.jeecg.modules.system.vo.UserAvatar;
+import org.jeecg.modules.system.vo.*;
 import org.jeecg.modules.system.vo.lowapp.AppExportUserVo;
 import org.jeecg.modules.system.vo.lowapp.DepartAndUserInfo;
 import org.jeecg.modules.system.vo.lowapp.DepartInfo;
@@ -61,6 +59,7 @@ import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.client.RestTemplate;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.multipart.MultipartHttpServletRequest;
 import org.springframework.web.servlet.ModelAndView;
@@ -125,6 +124,8 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
 	private ISysThirdAccountService sysThirdAccountService;
 	@Autowired
 	private RedisUtil redisUtil;
+	@Autowired
+	private RestTemplate restTemplate;
 	
 	@Override
 	public Result<IPage<SysUser>> queryPageList(HttpServletRequest req, QueryWrapper<SysUser> queryWrapper, Integer pageSize, Integer pageNo) {
@@ -2058,4 +2059,11 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
 			throw new JeecgBootException("短信接口未配置，请联系管理员！");
 		}
 	}
+
+	@Override
+	public LiveUserVo loginToLive(String loginUrl, String username, String password){
+		String url = loginUrl + "?username=" + username + "&password=" + password;
+		LiveLoginResVo liveLoginRes = restTemplate.getForObject(url, LiveLoginResVo.class);
+		return liveLoginRes.getData();
+	};
 }

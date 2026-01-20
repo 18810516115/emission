@@ -1,10 +1,10 @@
-import type { UserInfo, LoginInfo } from '/#/store';
+import type { UserInfo, LoginInfo, LiveUser } from '/#/store';
 import type { ErrorMessageMode } from '/#/axios';
 import { defineStore } from 'pinia';
 import { store } from '/@/store';
 import { RoleEnum } from '/@/enums/roleEnum';
 import { PageEnum } from '/@/enums/pageEnum';
-import { ROLES_KEY, TOKEN_KEY, USER_INFO_KEY, LOGIN_INFO_KEY, DB_DICT_DATA_KEY, TENANT_ID, OAUTH2_THIRD_LOGIN_TENANT_ID } from '/@/enums/cacheEnum';
+import { ROLES_KEY, TOKEN_KEY, USER_INFO_KEY, LIVE_USER_KEY, LOGIN_INFO_KEY, DB_DICT_DATA_KEY, TENANT_ID, OAUTH2_THIRD_LOGIN_TENANT_ID } from '/@/enums/cacheEnum';
 import { getAuthCache, setAuthCache, removeAuthCache } from '/@/utils/auth';
 import { GetUserInfoModel, LoginParams, ThirdLoginParams } from '/@/api/sys/model/userModel';
 import { doLogout, getUserInfo, loginApi, phoneLoginApi, thirdLogin } from '/@/api/sys/user';
@@ -26,6 +26,7 @@ interface dictType {
 interface UserState {
   userInfo: Nullable<UserInfo>;
   token?: string;
+  liveUser: Nullable<LiveUser>;
   roleList: RoleEnum[];
   dictItems?: dictType | null;
   sessionTimeout?: boolean;
@@ -42,6 +43,8 @@ export const useUserStore = defineStore({
     userInfo: null,
     // token
     token: undefined,
+    // 监控用户
+    liveUser: null,
     // 角色列表
     roleList: [],
     // 字典
@@ -64,6 +67,12 @@ export const useUserStore = defineStore({
         this.userInfo = getAuthCache<UserInfo>(USER_INFO_KEY)!=null ? getAuthCache<UserInfo>(USER_INFO_KEY) : null;
       }
       return this.userInfo || getAuthCache<UserInfo>(USER_INFO_KEY) || {};
+    },
+    getLiveUser(): LiveUser {
+      if(this.liveUser == null){
+        this.liveUser = getAuthCache<LiveUser>(LIVE_USER_KEY)!=null ? getAuthCache<LiveUser>(LIVE_USER_KEY) : null;
+      }
+      return this.liveUser || getAuthCache<LiveUser>(LIVE_USER_KEY) || {};
     },
     getLoginInfo(): LoginInfo {
       return this.loginInfo || getAuthCache<LoginInfo>(LOGIN_INFO_KEY) || {};
@@ -104,6 +113,10 @@ export const useUserStore = defineStore({
       this.userInfo = info;
       this.lastUpdateTime = new Date().getTime();
       setAuthCache(USER_INFO_KEY, info);
+    },
+    setLiveUser(info: LiveUser | null) {
+      this.liveUser = info;
+      setAuthCache(LIVE_USER_KEY, info);
     },
     setLoginInfo(info: LoginInfo | null) {
       this.loginInfo = info;
@@ -152,10 +165,11 @@ export const useUserStore = defineStore({
       try {
         const { goHome = true, mode, ...loginParams } = params;
         const data = await loginApi(loginParams, mode);
-        const { token, userInfo } = data;
+        const { token, userInfo, liveUser } = data;
         // save token
         this.setToken(token);
         this.setTenant(userInfo.loginTenantId);
+        this.setLiveUser(liveUser);
         return this.afterLoginAction(goHome, data);
       } catch (error) {
         return Promise.reject(error);

@@ -6,6 +6,9 @@ export const LOCALE_KEY = 'LOCALE__';
 // user info key
 export const USER_INFO_KEY = 'USER__INFO__';
 
+// liveuser key
+export const LIVE_USER_KEY = 'USER__INFO__';
+
 // role info key
 export const ROLES_KEY = 'ROLES__KEY__';
 

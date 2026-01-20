@@ -12,6 +12,7 @@ import org.jeecg.common.system.vo.SysUserCacheInfo;
 import org.jeecg.modules.system.entity.SysRoleIndex;
 import org.jeecg.modules.system.entity.SysUser;
 import org.jeecg.modules.system.model.SysUserSysDepartModel;
+import org.jeecg.modules.system.vo.LiveUserVo;
 import org.jeecg.modules.system.vo.lowapp.DepartAndUserInfo;
 import org.jeecg.modules.system.vo.lowapp.UpdateDepartInfo;
 import org.springframework.transaction.annotation.Transactional;
@@ -458,4 +459,13 @@ public interface ISysUserService extends IService<SysUser> {
 	 * @param username
 	 */
 	void userLogOff(JSONObject jsonObject, String username);
+
+	/**
+	 * 登录视频监控系统
+	 * @param loginUrl
+	 * @param username
+	 * @param password
+	 * @return
+	 */
+	public LiveUserVo loginToLive(String loginUrl, String username, String password);
 }

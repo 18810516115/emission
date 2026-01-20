@@ -57,3 +57,11 @@ export interface BeforeMiniState {
   menuMode?: MenuModeEnum;
   menuType?: MenuTypeEnum;
 }
+
+export interface LiveUser {
+  id: string | number;
+  username: string;
+  accessToken: string;
+  pushKey: string;
+  serverId?: string;
+}

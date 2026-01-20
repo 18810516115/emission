@@ -1,5 +1,6 @@
 package org.jeecg.modules.wmhb.service.impl;
 
+import org.jeecg.modules.wmhb.DTO.EmissionProperties;
 import org.jeecg.modules.wmhb.DTO.res.FactoryGroupResDTO;
 import org.jeecg.modules.wmhb.entity.Historian;
 import org.jeecg.modules.wmhb.entity.TagsSecond;
@@ -28,6 +29,8 @@ public class HistorianServiceImpl implements IHistorianService {
     private TagsFirstRepository tagsFirstRepository;
     @Autowired
     private TagsSecondRepository tagsSecondRepository;
+    @Autowired
+    private EmissionProperties emissionProperties;
 
     @Override
     public Page<Historian> getByPage(Historian historian, int pageNo, int pageSize) {
@@ -60,19 +63,46 @@ public class HistorianServiceImpl implements IHistorianService {
         }
 
         for(Historian historianItem: historianPage.getContent()){
-            if(historianItem.getDevname().equals("1")){
-                List<TagsFirst> tagsFirstList = tagsFirstRepository.findByValue(historianItem.getTagName());
-                if(!tagsFirstList.isEmpty()) {
-                    historianItem.setCnName(tagsFirstList.get(0).getName());
-                    historianItem.setGroupName(tagsFirstList.get(0).getGroupname());
-                }
+//            if(historianItem.getDevname().equals("1")){
+//                List<TagsFirst> tagsFirstList = tagsFirstRepository.findByValue(historianItem.getTagName());
+//                if(!tagsFirstList.isEmpty()) {
+//                    historianItem.setCnName(tagsFirstList.get(0).getName());
+//                    historianItem.setGroupName(tagsFirstList.get(0).getGroupname());
+//                }
+//            }
+//            else if(historianItem.getDevname().equals("2")){
+//                List<TagsSecond> tagsSecondList = tagsSecondRepository.findByValue(historianItem.getTagName());
+//                if(!tagsSecondList.isEmpty()) {
+//                    historianItem.setCnName(tagsSecondList.get(0).getName());
+//                    historianItem.setGroupName(tagsSecondList.get(0).getGroupname());
+//                }
+//            }
+            if(historianItem.getTagName().equals(emissionProperties.getNox())){
+                historianItem.setCnName("氮氧化物");
             }
-            else if(historianItem.getDevname().equals("2")){
-                List<TagsSecond> tagsSecondList = tagsSecondRepository.findByValue(historianItem.getTagName());
-                if(!tagsSecondList.isEmpty()) {
-                    historianItem.setCnName(tagsSecondList.get(0).getName());
-                    historianItem.setGroupName(tagsSecondList.get(0).getGroupname());
-                }
+            else if(historianItem.getTagName().equals(emissionProperties.getSo2())){
+                historianItem.setCnName("二氧化硫");
+            }
+            else if(historianItem.getTagName().equals(emissionProperties.getCo())){
+                historianItem.setCnName("一氧化碳");
+            }
+            else if(historianItem.getTagName().equals(emissionProperties.getDust())){
+                historianItem.setCnName("烟尘");
+            }
+            else if(historianItem.getTagName().equals(emissionProperties.getHcl())){
+                historianItem.setCnName("氯化氢");
+            }
+            else if(historianItem.getTagName().equals(emissionProperties.getScr())){
+                historianItem.setCnName("SCR蒸氨");
+            }
+            else if(historianItem.getTagName().equals(emissionProperties.getSoda())){
+                historianItem.setCnName("小苏打");
+            }
+            else if(historianItem.getTagName().equals(emissionProperties.getCao1())){
+                historianItem.setCnName("石灰1");
+            }
+            else if(historianItem.getTagName().equals(emissionProperties.getCao2())){
+                historianItem.setCnName("石灰2");
             }
         }
 

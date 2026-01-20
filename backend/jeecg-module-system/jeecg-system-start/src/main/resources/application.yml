@@ -3,3 +3,13 @@ spring:
     name: jeecg-system
   profiles:
     active: '@profile.name@'
+emission:
+  nox: "Applications.CommonParts.Scy_NOX_ZS"
+  so2: "Applications.CommonParts.Scy_SO2_ZS"
+  co: "Applications.CommonParts.Scy_CO_ZS"
+  dust: "Applications.CommonParts.Scy_Dust_ZS"
+  hcl: "Applications.CommonParts.Scy_HCL_ZS"
+  scr: "Applications.CommonParts.ZA_ZI_201_AI"
+  soda: "Applications.CommonParts.GF_B3_CS1"
+  cao1: "SHZJ..B21_ZI_AI"
+  cao2: "SHZJ..XHF1_ZI_AI"
