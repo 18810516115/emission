@@ -13,6 +13,7 @@ public class MongoConfig {
     @Bean
     public MongoClient mongoClient() {
         return MongoClients.create("mongodb://127.0.0.1:27017");
+        //return MongoClients.create("mongodb://10.100.99.198:27017");
     }
 
     @Bean

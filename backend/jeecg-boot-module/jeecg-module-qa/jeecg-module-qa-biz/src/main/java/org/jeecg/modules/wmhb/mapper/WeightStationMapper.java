@@ -5,6 +5,7 @@ import java.util.List;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.apache.ibatis.annotations.Param;
+import org.jeecg.modules.wmhb.DTO.res.TimeData;
 import org.jeecg.modules.wmhb.DTO.res.WeightStationGroupResDTO;
 import org.jeecg.modules.wmhb.entity.WeightStation;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
@@ -35,4 +36,12 @@ public interface WeightStationMapper extends BaseMapper<WeightStation> {
      * @return
      */
     public List<WeightStationGroupResDTO> garbageTypeData(String startTime, String endTime);
+
+    /**
+     * 查询指定时间内日月年累计数据
+     * @param startTime
+     * @param endTime
+     * @return
+     */
+    public List<TimeData> rangeTimeData(String startTime, String endTime);
 }

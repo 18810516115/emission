@@ -1,16 +1,10 @@
 package org.jeecg.modules.wmhb.controller;
 
 import java.util.*;
-import java.util.stream.Collectors;
-import java.io.IOException;
-import java.io.UnsupportedEncodingException;
-import java.net.URLDecoder;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import org.jeecg.common.api.vo.Result;
 import org.jeecg.common.system.query.QueryGenerator;
-import org.jeecg.common.system.query.QueryRuleEnum;
-import org.jeecg.common.util.oConvertUtils;
 import org.jeecg.modules.wmhb.entity.WmInOutCar;
 import org.jeecg.modules.wmhb.service.IWmInOutCarService;
 
@@ -19,19 +13,11 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import lombok.extern.slf4j.Slf4j;
 
-import org.jeecg.modules.wmhb.utils.DateUtils;
-import org.jeecgframework.poi.excel.ExcelImportUtil;
-import org.jeecgframework.poi.excel.def.NormalExcelConstants;
-import org.jeecgframework.poi.excel.entity.ExportParams;
-import org.jeecgframework.poi.excel.entity.ImportParams;
-import org.jeecgframework.poi.excel.view.JeecgEntityExcelView;
+import org.jeecg.modules.wmhb.utils.MyDateUtils;
 import org.jeecg.common.system.base.controller.JeecgController;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.multipart.MultipartFile;
-import org.springframework.web.multipart.MultipartHttpServletRequest;
 import org.springframework.web.servlet.ModelAndView;
-import com.alibaba.fastjson.JSON;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import io.swagger.v3.oas.annotations.Operation;
 import org.jeecg.common.aspect.annotation.AutoLog;
@@ -77,8 +63,8 @@ public class WmInOutCarController extends JeecgController<WmInOutCar, IWmInOutCa
 		QueryWrapper<WmInOutCar> queryWrapper = QueryGenerator.initQueryWrapper(wmInOutCar, newParameterMap);
 		if(tempDate != null){
 			//不自动添加前端请求字段作为条件，改为手动将时间字段设为区间条件
-			queryWrapper.ge("in_time", DateUtils.getStartOfDay(tempDate));
-			queryWrapper.le("in_time", DateUtils.getEndOfDay(tempDate));  //此处in_time为表字段名
+			queryWrapper.ge("in_time", MyDateUtils.getStartOfDay(tempDate));
+			queryWrapper.le("in_time", MyDateUtils.getEndOfDay(tempDate));  //此处in_time为表字段名
 		}
 		Page<WmInOutCar> page = new Page<WmInOutCar>(pageNo, pageSize);
 		IPage<WmInOutCar> pageList = wmInOutCarService.page(page, queryWrapper);

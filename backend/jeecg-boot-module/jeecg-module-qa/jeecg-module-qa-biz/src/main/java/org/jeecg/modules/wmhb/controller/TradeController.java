@@ -1,42 +1,25 @@
 package org.jeecg.modules.wmhb.controller;
 
 import java.util.*;
-import java.util.stream.Collectors;
-import java.io.IOException;
-import java.io.UnsupportedEncodingException;
-import java.net.URLDecoder;
 import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import org.apache.commons.lang.StringUtils;
+
 import org.jeecg.common.api.vo.Result;
 import org.jeecg.common.system.query.QueryGenerator;
-import org.jeecg.common.system.query.QueryRuleEnum;
-import org.jeecg.common.util.oConvertUtils;
-import org.jeecg.modules.wmhb.DTO.req.QuestionSubmitReqDTO;
+import org.jeecg.modules.wmhb.DTO.res.RangeStatisticDTO;
 import org.jeecg.modules.wmhb.DTO.res.TradeGroupResDTO;
-import org.jeecg.modules.wmhb.constant.QaConstant;
 import org.jeecg.modules.wmhb.entity.Trade;
 import org.jeecg.modules.wmhb.service.ITradeService;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import lombok.extern.slf4j.Slf4j;
-import org.jeecg.modules.wmhb.utils.DateUtils;
-import org.jeecgframework.poi.excel.ExcelImportUtil;
-import org.jeecgframework.poi.excel.def.NormalExcelConstants;
-import org.jeecgframework.poi.excel.entity.ExportParams;
-import org.jeecgframework.poi.excel.entity.ImportParams;
-import org.jeecgframework.poi.excel.view.JeecgEntityExcelView;
+import org.jeecg.modules.wmhb.utils.MyDateUtils;
 import org.jeecg.common.system.base.controller.JeecgController;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.multipart.MultipartFile;
-import org.springframework.web.multipart.MultipartHttpServletRequest;
 import org.springframework.web.servlet.ModelAndView;
-import com.alibaba.fastjson.JSON;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import io.swagger.v3.oas.annotations.Operation;
-import org.jeecg.common.aspect.annotation.AutoLog;
 import org.apache.shiro.authz.annotation.RequiresPermissions;
 
 /**
@@ -84,8 +67,8 @@ public class TradeController extends JeecgController<Trade, ITradeService> {
         }
         QueryWrapper<Trade> queryWrapper = QueryGenerator.initQueryWrapper(trade, newParameterMap);
         if(tempDate != null){
-            queryWrapper.ge("grossdatetime", DateUtils.getStartOfDay(tempDate));
-            queryWrapper.le("grossdatetime", DateUtils.getEndOfDay(tempDate));
+            queryWrapper.ge("grossdatetime", MyDateUtils.getStartOfDay(tempDate));
+            queryWrapper.le("grossdatetime", MyDateUtils.getEndOfDay(tempDate));
         }
         if(truckno != null){
             queryWrapper.like("truckno", truckno);
@@ -154,5 +137,50 @@ public class TradeController extends JeecgController<Trade, ITradeService> {
     @GetMapping(value = "/garbageTypeData")
     public Result<List<TradeGroupResDTO>> garbageTypeData(@RequestParam(name = "startTime", required = true) String startTime, @RequestParam(name = "endTime", required = true) String endTime) {
         return Result.OK(tradeService.garbageTypeData(startTime, endTime));
+    }
+
+    /**
+     * 查询指定年份累计数据
+     *
+     * @param startYear
+     * @param endYear
+     * @return
+     */
+    //@AutoLog(value = "问题-查询指定年份累计数据")
+    @Operation(summary = "问题-查询指定年份累计数据")
+    @GetMapping(value = "/yearRangeStatistic")
+    public Result<RangeStatisticDTO> yearRangeStatistic(@RequestParam(name = "startYear", required = false) String startYear, @RequestParam(name = "endYear", required = false) String endYear) {
+        RangeStatisticDTO rangeStatistic = tradeService.yearRangeStatistic(startYear, endYear);
+        return Result.OK(rangeStatistic);
+    }
+
+    /**
+     * 查询指定月之间累计数据
+     *
+     * @param startMonth
+     * @param endMonth
+     * @return
+     */
+    //@AutoLog(value = "问题-查询指定月之间累计数据")
+    @Operation(summary = "问题-查询指定月之间累计数据")
+    @GetMapping(value = "/monthRangeStatistic")
+    public Result<RangeStatisticDTO> monthRangeStatistic(@RequestParam(name = "startMonth", required = false) String startMonth, @RequestParam(name = "endMonth", required = false) String endMonth) {
+        RangeStatisticDTO rangeStatistic = tradeService.monthRangeStatistic(startMonth, endMonth);
+        return Result.OK(rangeStatistic);
+    }
+
+    /**
+     * 查询指定日期范围内累计数据
+     *
+     * @param startDate
+     * @param endDate
+     * @return
+     */
+    //@AutoLog(value = "问题-查询指定日期范围内累计数据")
+    @Operation(summary = "问题-查询指定日期范围内累计数据")
+    @GetMapping(value = "/dateRangeStatistic")
+    public Result<RangeStatisticDTO> dateRangeStatistic(@RequestParam(name = "startDate", required = false) String startDate, @RequestParam(name = "endDate", required = false) String endDate) {
+        RangeStatisticDTO rangeStatistic = tradeService.dateRangeStatistic(startDate, endDate);
+        return Result.OK(rangeStatistic);
     }
 }

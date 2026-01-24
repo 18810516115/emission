@@ -3,6 +3,7 @@ package org.jeecg.modules.wmhb.mapper;
 import java.util.List;
 
 import org.apache.ibatis.annotations.Param;
+import org.jeecg.modules.wmhb.DTO.res.TimeData;
 import org.jeecg.modules.wmhb.DTO.res.TradeGroupResDTO;
 import org.jeecg.modules.wmhb.entity.Trade;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
@@ -30,4 +31,12 @@ public interface TradeMapper extends BaseMapper<Trade> {
      * @return
      */
     public List<TradeGroupResDTO> garbageTypeData(String startTime, String endTime);
+
+    /**
+     * 查询指定时间内日月年累计数据
+     * @param startTime
+     * @param endTime
+     * @return
+     */
+    public List<TimeData> rangeTimeData(String startTime, String endTime);
 }

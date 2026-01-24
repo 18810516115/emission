@@ -34,4 +34,9 @@
         WHERE TimeWeightingG <![CDATA[ >= ]]> #{startTime} AND TimeWeightingG <![CDATA[ <= ]]> #{endTime}
         GROUP BY GarbageType
     </select>
+
+    <select id="rangeTimeData" resultType="org.jeecg.modules.wmhb.DTO.res.TimeData">
+        SELECT SUM(WeightNet) AS value FROM WeightRecord_yongqiang2
+        WHERE TimeWeightingG <![CDATA[ >= ]]> #{startTime} AND TimeWeightingG <![CDATA[ <= ]]> #{endTime}
+    </select>
 </mapper>

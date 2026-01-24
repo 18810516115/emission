@@ -2,25 +2,23 @@ package org.jeecg.modules.wmhb.service.impl;
 
 import org.apache.commons.lang.StringUtils;
 import org.jeecg.modules.wmhb.DTO.EmissionProperties;
-import org.jeecg.modules.wmhb.DTO.res.FactoryGroupResDTO;
 import org.jeecg.modules.wmhb.entity.Historian;
-import org.jeecg.modules.wmhb.entity.TagsSecond;
 import org.jeecg.modules.wmhb.repository.HistorianRepository;
 import org.jeecg.modules.wmhb.repository.TagsFirstRepository;
 import org.jeecg.modules.wmhb.repository.TagsSecondRepository;
 import org.jeecg.modules.wmhb.service.IHistorianService;
-import org.jeecg.modules.wmhb.utils.DateUtils;
+import org.jeecg.modules.wmhb.utils.MyDateUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
-import org.jeecg.modules.wmhb.entity.TagsFirst;
-import java.text.SimpleDateFormat;
+
 import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class HistorianServiceImpl implements IHistorianService {
@@ -49,16 +47,16 @@ public class HistorianServiceImpl implements IHistorianService {
             historianPage = historianRepository.findAll(pageable);
         }
         else if(historian.getTagName() == null && historian.getDatetime() != null){
-            startTime = DateUtils.getStartOfDay(historian.getDatetime());
-            endTime = DateUtils.getEndOfDay(historian.getDatetime());
+            startTime = MyDateUtils.getStartOfDay(historian.getDatetime());
+            endTime = MyDateUtils.getEndOfDay(historian.getDatetime());
             historianPage = historianRepository.findByDatetimeBetween(startTime, endTime, pageable);
         }
         else if(historian.getTagName() != null && historian.getDatetime() == null){
             historianPage = historianRepository.findByTagName(historian.getTagName(), pageable);
         }
         else{
-            startTime = DateUtils.getStartOfDay(historian.getDatetime());
-            endTime = DateUtils.getEndOfDay(historian.getDatetime());
+            startTime = MyDateUtils.getStartOfDay(historian.getDatetime());
+            endTime = MyDateUtils.getEndOfDay(historian.getDatetime());
             // 使用自定义方法
             historianPage = historianRepository.findByTagNameAndDatetimeBetween(historian.getTagName(), startTime, endTime, pageable);
         }
@@ -79,24 +77,10 @@ public class HistorianServiceImpl implements IHistorianService {
 //                }
 //            }
             if(!StringUtils.isEmpty(historianItem.getTagName())) {
-                if (historianItem.getTagName().equals(emissionProperties.getNox())) {
-                    historianItem.setCnName("氮氧化物");
-                } else if (historianItem.getTagName().equals(emissionProperties.getSo2())) {
-                    historianItem.setCnName("二氧化硫");
-                } else if (historianItem.getTagName().equals(emissionProperties.getCo())) {
-                    historianItem.setCnName("一氧化碳");
-                } else if (historianItem.getTagName().equals(emissionProperties.getDust())) {
-                    historianItem.setCnName("烟尘");
-                } else if (historianItem.getTagName().equals(emissionProperties.getHcl())) {
-                    historianItem.setCnName("氯化氢");
-                } else if (historianItem.getTagName().equals(emissionProperties.getScr())) {
-                    historianItem.setCnName("SCR蒸氨");
-                } else if (historianItem.getTagName().equals(emissionProperties.getSoda())) {
-                    historianItem.setCnName("小苏打");
-                } else if (historianItem.getTagName().equals(emissionProperties.getCao1())) {
-                    historianItem.setCnName("石灰1");
-                } else if (historianItem.getTagName().equals(emissionProperties.getCao2())) {
-                    historianItem.setCnName("石灰2");
+                for(Map.Entry<String, String> entry: emissionProperties.getConfig().entrySet()){
+                    if(entry.getKey().equals(historianItem.getTagName())){
+                        historianItem.setCnName(entry.getValue());
+                    }
                 }
             }
         }

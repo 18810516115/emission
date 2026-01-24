@@ -2,6 +2,7 @@ package org.jeecg.modules.wmhb.service;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import org.jeecg.modules.wmhb.DTO.res.RangeStatisticDTO;
 import org.jeecg.modules.wmhb.DTO.res.WeightStationGroupResDTO;
 import org.jeecg.modules.wmhb.entity.WeightStation;
 import com.baomidou.mybatisplus.extension.service.IService;
@@ -34,4 +35,28 @@ public interface IWeightStationService extends IService<WeightStation> {
      * @return
      */
     public List<WeightStationGroupResDTO> garbageTypeData(String startTime, String endTime);
+
+    /**
+     * 查询指定年份累计数据
+     * @param startYear
+     * @param endYear
+     * @return
+     */
+    public RangeStatisticDTO yearRangeStatistic(String startYear, String endYear);
+
+    /**
+     * 查询指定月之间累计数据
+     * @param startMonth
+     * @param endMonth
+     * @return
+     */
+    public RangeStatisticDTO monthRangeStatistic(String startMonth, String endMonth);
+
+    /**
+     * 查询指定日期范围内累计数据
+     * @param startDate
+     * @param endDate
+     * @return
+     */
+    public RangeStatisticDTO dateRangeStatistic(String startDate, String endDate);
 }
