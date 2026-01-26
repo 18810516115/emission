@@ -1,5 +1,6 @@
 package org.jeecg.modules.wmhb.service.impl;
 
+import cn.hutool.core.lang.Console;
 import org.apache.commons.lang.StringUtils;
 import org.jeecg.modules.wmhb.DTO.EmissionProperties;
 import org.jeecg.modules.wmhb.entity.Historian;
@@ -9,6 +10,7 @@ import org.jeecg.modules.wmhb.repository.TagsSecondRepository;
 import org.jeecg.modules.wmhb.service.IHistorianService;
 import org.jeecg.modules.wmhb.utils.MyDateUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -19,6 +21,7 @@ import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 @Service
 public class HistorianServiceImpl implements IHistorianService {
@@ -76,9 +79,13 @@ public class HistorianServiceImpl implements IHistorianService {
 //                    historianItem.setGroupName(tagsSecondList.get(0).getGroupname());
 //                }
 //            }
+
+            Map<String, String> tags = emissionProperties.getTags();
             if(!StringUtils.isEmpty(historianItem.getTagName())) {
-                for(Map.Entry<String, String> entry: emissionProperties.getConfig().entrySet()){
-                    if(entry.getKey().equals(historianItem.getTagName())){
+                for(Map.Entry<String, String> entry: tags.entrySet()){
+                    //配置文件中两个点读取后变成了一个点
+                    String tag = historianItem.getTagName().replace("..", ".");
+                    if(entry.getKey().equals(tag)){
                         historianItem.setCnName(entry.getValue());
                     }
                 }

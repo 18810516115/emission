@@ -7,8 +7,12 @@ import org.springframework.stereotype.Component;
 import java.util.Map;
 
 @Component
-@ConfigurationProperties(prefix = "emission.config")
+@ConfigurationProperties(prefix = "emission")
 @Data
 public class EmissionProperties {
-    private Map<String, String> config;
+    // 定义一个Map来存储配置项
+    private Map<String, String> tags;
+
 }
+
+
