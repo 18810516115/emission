@@ -17,6 +17,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
@@ -87,6 +89,10 @@ public class HistorianServiceImpl implements IHistorianService {
                     String tag = historianItem.getTagName().replace("..", ".");
                     if(entry.getKey().equals(tag)){
                         historianItem.setCnName(entry.getValue());
+                        //保留两位有效数字
+                        BigDecimal bd = new BigDecimal(historianItem.getValue()).setScale(2, RoundingMode.HALF_UP);
+                        Double newValue = bd.doubleValue();
+                        historianItem.setValue(newValue);
                     }
                 }
             }
