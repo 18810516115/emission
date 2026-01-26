@@ -149,32 +149,34 @@ spring:
           slow-sql-millis: 5000
       datasource:
         master:
-          #url: jdbc:mysql://10.99.100.126:3306/wmqa?characterEncoding=UTF-8&useUnicode=true&useSSL=false&tinyInt1isBit=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
-          url: jdbc:mysql://127.0.0.1:3306/emission?characterEncoding=UTF-8&useUnicode=true&useSSL=false&tinyInt1isBit=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
-          username: root
-          password: 64y7nudx
+          url: jdbc:mysql://10.99.100.126:3306/wmqa?characterEncoding=UTF-8&useUnicode=true&useSSL=false&tinyInt1isBit=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
+          #url: jdbc:mysql://127.0.0.1:3306/emission?characterEncoding=UTF-8&useUnicode=true&useSSL=false&tinyInt1isBit=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
+          #username: root
+          username: ywh
+          #password: 64y7nudx
+          password: Ywh@9527
           driver-class-name: com.mysql.cj.jdbc.Driver
         # 多数据源配置
-#        mssql-weight:
-#          url: jdbc:sqlserver://10.99.100.99:1433;SelectMethod=cursor;DatabaseName=sisdb
-#          username: sa
-#          password: 64y7nudx
-#          driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
-#          # 如果使用JPA，还需要添加以下配置
-#          jpa:
-#            database-platform: org.hibernate.dialect.SQLServerDialect
+        mssql-weight:
+          url: jdbc:sqlserver://10.99.100.99:1433;SelectMethod=cursor;DatabaseName=sisdb
+          username: sa
+          password: 64y7nudx
+          driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+          # 如果使用JPA，还需要添加以下配置
+          jpa:
+            database-platform: org.hibernate.dialect.SQLServerDialect
   #redis 配置
   redis:
     database: 1
-    #host: 10.99.99.190
-    host: 127.0.0.1
+    host: 10.99.99.190
+    #host: 127.0.0.1
     port: 6379
     password: '25cec5d8'
   #mongodb
   data:
     mongodb:
-      #uri: mongodb://10.100.99.198:27017/historian?readPreference=secondaryPreferred&maxIdleTimeMS=60000&waitQueueTimeoutMS=2000&minPoolSize=5&maxPoolSize=100&maxLifeTimeMS=0&connectTimeoutMS=2000&socketTimeoutMS=2000
-      uri: mongodb://127.0.0.1:27017/historian?readPreference=secondaryPreferred&maxIdleTimeMS=60000&waitQueueTimeoutMS=2000&minPoolSize=5&maxPoolSize=100&maxLifeTimeMS=0&connectTimeoutMS=2000&socketTimeoutMS=2000
+      uri: mongodb://10.100.99.198:27017/historian?readPreference=secondaryPreferred&maxIdleTimeMS=60000&waitQueueTimeoutMS=2000&minPoolSize=5&maxPoolSize=100&maxLifeTimeMS=0&connectTimeoutMS=2000&socketTimeoutMS=2000
+      #uri: mongodb://127.0.0.1:27017/historian?readPreference=secondaryPreferred&maxIdleTimeMS=60000&waitQueueTimeoutMS=2000&minPoolSize=5&maxPoolSize=100&maxLifeTimeMS=0&connectTimeoutMS=2000&socketTimeoutMS=2000
       print: true
       slowQuery: true
       slowTime: 1000
