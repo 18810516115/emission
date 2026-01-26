@@ -26,16 +26,15 @@ public class EmissionController {
 
     /**
      * 折算数据
-     * @param param
-     * @param start_time
-     * @param end_time
+     * @param startTime
+     * @param endTime
      * @param interval
      * @return
      */
     @Operation(summary="超低排放-折算数据")
     @GetMapping("/trend")
-    public Result<JSONObject> trend(@RequestParam(name="param", required=true) String param, @RequestParam(name="start_time", required=true) String start_time, @RequestParam(name="end_time", required=true) String end_time, @RequestParam(name="interval", required=true) String interval) {
-        return Result.OK(emissionService.trend(param, start_time, end_time, interval));
+    public Result<JSONObject> trend(@RequestParam(name="startTime", required=true) String startTime, @RequestParam(name="endTime", required=true) String endTime, @RequestParam(name="interval", required=true) String interval) {
+        return Result.OK(emissionService.trend(startTime, endTime, interval));
     }
 
     /**

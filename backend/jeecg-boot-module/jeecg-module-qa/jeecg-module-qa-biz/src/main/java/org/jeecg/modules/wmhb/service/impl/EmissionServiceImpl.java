@@ -16,8 +16,8 @@ public class EmissionServiceImpl implements IEmissionService {
     private String apiUrl;
 
     @Override
-    public JSONObject trend(String param, String start_time, String end_time, String interval){
-        String url = apiUrl + "/dashboard/emission_trend_by_param";
+    public JSONObject trend(String startTime, String endTime, String interval){
+        String url = apiUrl + "/dashboard/emission_trend_by_param?start_time=" + startTime + "&end_time=" + endTime + "&interval=" + interval;
         JSONObject jsonData = restTemplate.getForObject(url, JSONObject.class);
         return jsonData;
     };

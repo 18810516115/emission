@@ -5,13 +5,12 @@ import com.alibaba.fastjson.JSONObject;
 public interface IEmissionService {
     /**
      * 折算数据
-     * @param param
-     * @param start_time
-     * @param end_time
+     * @param startTime
+     * @param endTime
      * @param interval
      * @return
      */
-    public JSONObject trend(String param, String start_time, String end_time, String interval);
+    public JSONObject trend(String startTime, String endTime, String interval);
 
     /**
      * 均值数据
