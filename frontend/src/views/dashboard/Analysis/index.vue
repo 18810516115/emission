@@ -1,9 +1,10 @@
 <template>
-  <IndexChart v-if="indexStyle === 0"></IndexChart>
-  <IndexDef v-if="indexStyle === 1"></IndexDef>
-  <IndexBdc v-if="indexStyle == 2"></IndexBdc>
-  <IndexTask v-if="indexStyle == 3"></IndexTask>
-  <div style="width: 100%; text-align: right; margin-top: 20px">
+  <IndexHome v-if="indexStyle === 0"></IndexHome>
+  <IndexChart v-if="indexStyle === 0 && false"></IndexChart>
+  <IndexDef v-if="indexStyle === 1 && false"></IndexDef>
+  <IndexBdc v-if="indexStyle == 2 && false"></IndexBdc>
+  <IndexTask v-if="indexStyle == 3 && false"></IndexTask>
+  <div style="width: 100%; text-align: right; margin-top: 20px" v-if="false">
     首页主题：
     <a-radio-group v-model:value="indexStyle">
       <a-radio :value="0">默认</a-radio>
@@ -15,10 +16,11 @@
 </template>
 <script lang="ts" setup>
   import { ref } from 'vue';
-  import IndexDef from './homePage/IndexDef.vue';
-  import IndexChart from './homePage/IndexChart.vue';
-  import IndexBdc from './homePage/IndexBdc.vue';
-  import IndexTask from './homePage/IndexTask.vue';
+  //import IndexDef from './homePage/IndexDef.vue';
+  //import IndexChart from './homePage/IndexChart.vue';
+  //import IndexBdc from './homePage/IndexBdc.vue';
+  //import IndexTask from './homePage/IndexTask.vue';
+  import IndexHome from './homePage/IndexHome.vue';
 
   const indexStyle = ref(0);
 </script>
