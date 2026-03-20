@@ -17,7 +17,7 @@
           <a-row>
             <a-col :xl="16" :lg="12" :md="12" :sm="24" :xs="24">
               <a-spin size="large" v-if="dateLoading" class="bar-loading"></a-spin>
-              <Bar v-if="!dateLoading" :chartData="dateRubbishData" :option="{ title: { text: '', textStyle: { fontWeight: 'lighter' } } }" height="40vh" :seriesColor="seriesColor" seriesName="日垃圾入库量（千克）" />
+              <Bar v-if="!dateLoading" :chartData="dateRubbishData" :option="{ title: { text: '', textStyle: { fontWeight: 'lighter' } } }" height="40vh" :seriesColor="seriesColor" seriesName="日垃圾入库量（吨）" />
             </a-col>
             <a-col :xl="8" :lg="12" :md="12" :sm="24" :xs="24">
               <RubbishPie :loading="dateLoading" :startTime="startDate" :endTime="endDate" type="date" />
@@ -28,7 +28,7 @@
           <a-row>
             <a-col :xl="16" :lg="12" :md="12" :sm="24" :xs="24">
               <a-spin size="large" v-if="monthLoading" class="bar-loading"></a-spin>
-              <Bar v-if="!monthLoading" :chartData="monthRubbishData" :option="{ title: { text: '', textStyle: { fontWeight: 'lighter' } } }" height="40vh" :seriesColor="seriesColor" seriesName="月垃圾入库量（千克）" />
+              <Bar v-if="!monthLoading" :chartData="monthRubbishData" :option="{ title: { text: '', textStyle: { fontWeight: 'lighter' } } }" height="40vh" :seriesColor="seriesColor" seriesName="月垃圾入库量（吨）" />
             </a-col>
             <a-col :xl="8" :lg="12" :md="12" :sm="24" :xs="24">
               <RubbishPie :loading="monthLoading" :startTime="startMonth" :endTime="endMonth" type="month"/>
@@ -39,7 +39,7 @@
           <a-row>
             <a-col :xl="16" :lg="12" :md="12" :sm="24" :xs="24">
               <a-spin size="large" v-if="yearLoading" class="bar-loading"></a-spin>
-              <Bar v-if="!yearLoading" :chartData="yearRubbishData" :option="{ title: { text: '', textStyle: { fontWeight: 'lighter' } } }" height="40vh" :seriesColor="seriesColor" seriesName="年垃圾入库量（千克）" />
+              <Bar v-if="!yearLoading" :chartData="yearRubbishData" :option="{ title: { text: '', textStyle: { fontWeight: 'lighter' } } }" height="40vh" :seriesColor="seriesColor" seriesName="年垃圾入库量（吨）" />
             </a-col>
             <a-col :xl="8" :lg="12" :md="12" :sm="24" :xs="24">
               <RubbishPie :loading="yearLoading" :startTime="startYear" :endTime="endYear" type="year"/>
@@ -96,7 +96,7 @@
 
   //年累计值趋势
   function yearRangeStatisticInfo(){
-    startYear.value = dayjs().year() - 9
+    startYear.value = dayjs().year() - 6
     endYear.value = dayjs().year()
     yearLoading.value = true;
     yearRubbishData.length = 0;
@@ -108,7 +108,7 @@
         for(let item of res.result.dataList){
           yearRubbishData.push({
             name: item.timeString,
-            value: item.value
+            value: item.value/1000
           });
         }
       }
@@ -130,7 +130,7 @@
         for(let item of res.result.dataList){
           monthRubbishData.push({
             name: item.timeString,
-            value: item.value
+            value: item.value/1000
           });
         }
       }
@@ -152,7 +152,7 @@
         for(let item of res.result.dataList){
           dateRubbishData.push({
             name: item.timeString,
-            value: item.value
+            value: item.value/1000
           });
         }
       }

@@ -4,10 +4,10 @@ enum Api {
   loginfo = '/sys/loginfo',
   visitInfo = '/sys/visitInfo',
   emissionTrend = '/wmhb/emission/trend',
-  yearRangeStatistic = '/wmhb/weightStation/yearRangeStatistic',
-  monthRangeStatistic = '/wmhb/weightStation/monthRangeStatistic',
-  dateRangeStatistic = '/wmhb/weightStation/dateRangeStatistic',
-  garbageTypeData = '/wmhb/weightStation/garbageTypeData'
+  yearRangeStatistic = '/wmhb/trade/yearRangeStatistic',
+  monthRangeStatistic = '/wmhb/trade/monthRangeStatistic',
+  dateRangeStatistic = '/wmhb/trade/dateRangeStatistic',
+  garbageTypeData = '/wmhb/trade/garbageTypeData'
 }
 /**
  * 日志统计信息

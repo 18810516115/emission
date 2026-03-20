@@ -131,7 +131,7 @@
     return color;
   }
 
-  //emissionInfo();
+  emissionInfo();
 </script>
 
 <style lang="less" scoped>

@@ -63,8 +63,10 @@
       if (res.success) {
         for(let item of res.result){
           pieData.value.push({
-            name: item.garbageType,
-            value: item.totalWeightNet
+            name: item.product,
+            value: item.totalNet/1000
+            //name: item.garbageType,
+            //value: item.totalWeightNet
           });
         }
       }

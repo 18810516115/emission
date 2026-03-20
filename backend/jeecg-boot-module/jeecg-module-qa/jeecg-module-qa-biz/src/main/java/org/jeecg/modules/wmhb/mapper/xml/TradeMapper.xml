@@ -13,7 +13,7 @@
     </select>
 
     <select id="rangeTimeData" resultType="org.jeecg.modules.wmhb.DTO.res.TimeData">
-        SELECT grossdatetime as timeString, SUM(net) AS value FROM Trade
+        SELECT SUM(net) AS value FROM Trade
         WHERE grossdatetime <![CDATA[ >= ]]> #{startTime} AND grossdatetime <![CDATA[ <= ]]> #{endTime}
     </select>
 </mapper>

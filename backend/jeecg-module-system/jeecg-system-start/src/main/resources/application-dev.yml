@@ -149,16 +149,20 @@ spring:
           slow-sql-millis: 5000
       datasource:
         master:
-          url: jdbc:mysql://10.99.100.126:3306/wmqa?characterEncoding=UTF-8&useUnicode=true&useSSL=false&tinyInt1isBit=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
-          #url: jdbc:mysql://127.0.0.1:3306/emission?characterEncoding=UTF-8&useUnicode=true&useSSL=false&tinyInt1isBit=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
-          username: ywh
-          password: Ywh@9527
+          #url: jdbc:mysql://10.99.100.126:3306/wmqa?characterEncoding=UTF-8&useUnicode=true&useSSL=false&tinyInt1isBit=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
+          url: jdbc:mysql://127.0.0.1:3306/emission?characterEncoding=UTF-8&useUnicode=true&useSSL=false&tinyInt1isBit=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
+          #username: ywh
+          #password: Ywh@9527
+          username: root
+          password: 64y7nudx
           driver-class-name: com.mysql.cj.jdbc.Driver
         # 多数据源配置
         mssql-weight:
-          url: jdbc:sqlserver://10.99.100.99:1433;SelectMethod=cursor;DatabaseName=sisdb
+          #url: jdbc:sqlserver://10.99.100.99:1433;SelectMethod=cursor;DatabaseName=sisdb
+          url: jdbc:sqlserver://192.168.10.100:1433;SelectMethod=cursor;DatabaseName=toledo_aw
           username: sa
-          password: 64y7nudx
+          #password: 64y7nudx
+          password: sss
           driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
           # 如果使用JPA，还需要添加以下配置
           jpa:
@@ -166,8 +170,8 @@ spring:
   #redis 配置
   redis:
     database: 1
-    host: 10.99.99.190
-    #host: 127.0.0.1
+    #host: 10.99.99.190
+    host: 127.0.0.1
     port: 6379
     password: '25cec5d8'
   #mongodb
