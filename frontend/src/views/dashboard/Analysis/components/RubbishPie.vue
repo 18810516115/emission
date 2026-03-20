@@ -1,13 +1,14 @@
 <template>
-  <div :loading="loading">
-    <div>垃圾类型占比</div>
-    <div ref="chartRef" :style="{ width, height }"></div>
+  <div style="height: 100%; position: relative;">
+    <div v-if="!pieLoading" style="position: absolute; left: 0px; top: 5px;">垃圾类型占比</div>
+    <a-spin size="large" v-if="pieLoading" class="bar-loading"></a-spin>
+    <Pie v-if="!pieLoading" :chartData="pieData" height="40vh"></Pie>
   </div>
 </template>
 <script lang="ts" setup>
   import { Ref, ref, watch } from 'vue';
-  import { Card } from 'ant-design-vue';
-  import { useECharts } from '/@/hooks/web/useECharts';
+  import Pie from '/@/components/chart/Pie.vue';
+  import { garbageTypeData } from '../api.ts';
 
   const props = defineProps({
     loading: Boolean,
@@ -17,48 +18,80 @@
     },
     height: {
       type: String as PropType<string>,
-      default: '300px',
+      default: 'calc( 100% - 40px )',
     },
+    startTime: String,
+    endTime: String,
+    type: String
   });
 
-  const chartRef = ref<HTMLDivElement | null>(null);
-  const { setOptions } = useECharts(chartRef as Ref<HTMLDivElement>);
+  const pieLoading = ref(true);
+  const pieData = ref([]);
+    
+  function garbageTypeDataInfo(){
+    let startTimeStr = "";
+    let endTimeStr = "";
+    if(props.type == 'year'){
+      startTimeStr = props.startTime + "-01-01 00:00:00"
+      endTimeStr = props.endTime + "-12-31 23:59:59"
+    }
+    else if(props.type == 'month'){
+      startTimeStr = props.startTime + "-01 00:00:00"
+      const monthStr = props.endTime.substring(5)
+      if(monthStr == "01" || monthStr == "03" || monthStr == "05" || monthStr == "07" || monthStr == "08" || monthStr == "10" || monthStr == "12"){
+        endTimeStr = props.endTime + "-31 23:59:59"
+      }
+      else if(monthStr == "02"){
+        //不计算是否闰年，直接到三月一号
+        endTimeStr = props.endTime.substring(0, 4) + "-03-01 00:00:00"
+      }
+      else{
+        endTimeStr = props.endTime + "-30 23:59:59"
+      }
+    }
+    else if(props.type == 'date'){
+      startTimeStr = props.startTime + " 00:00:00"
+      endTimeStr = props.endTime + " 23:59:59"
+    }
+
+    pieLoading.value = true;
+    pieData.value = [];
+    garbageTypeData({
+      startTime: startTimeStr,
+      endTime: endTimeStr
+    }).then((res) => {
+      if (res.success) {
+        for(let item of res.result){
+          pieData.value.push({
+            name: item.garbageType,
+            value: item.totalWeightNet
+          });
+        }
+      }
+      pieLoading.value = false;
+    });
+  }
+
+  
   watch(
     () => props.loading,
     () => {
       if (props.loading) {
         return;
       }
-      setOptions({
-        tooltip: {
-          trigger: 'item',
-        },
 
-        series: [
-          {
-            name: '垃圾类型',
-            type: 'pie',
-            radius: '80%',
-            center: ['50%', '50%'],
-            color: ['#5ab1ef', '#b6a2de', '#67e0e3', '#2ec7c9'],
-            data: [
-              { value: 500, name: '生活垃圾' },
-              { value: 310, name: '易腐垃圾' },
-              { value: 274, name: '餐厨垃圾' },
-              { value: 400, name: '炉渣' },
-            ].sort(function (a, b) {
-              return a.value - b.value;
-            }),
-            roseType: 'radius',
-            animationType: 'scale',
-            animationEasing: 'exponentialInOut',
-            animationDelay: function () {
-              return Math.random() * 400;
-            },
-          },
-        ],
-      });
+      garbageTypeDataInfo();
     },
     { immediate: true }
   );
 </script>
+
+<style>
+  .bar-loading{
+    height: 40vh; 
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+</style>

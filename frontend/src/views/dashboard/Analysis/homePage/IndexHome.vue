@@ -30,7 +30,7 @@
 
   setTimeout(() => {
     loading.value = false;
-  }, 500);
+  }, 100);
 
   const loginfo = ref({});
   const lineMultiData = ref([]);
@@ -131,7 +131,7 @@
     return color;
   }
 
-  emissionInfo();
+  //emissionInfo();
 </script>
 
 <style lang="less" scoped>

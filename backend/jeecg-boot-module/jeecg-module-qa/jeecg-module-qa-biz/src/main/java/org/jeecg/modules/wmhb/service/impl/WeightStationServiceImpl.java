@@ -65,9 +65,17 @@ public class WeightStationServiceImpl extends ServiceImpl<WeightStationMapper, W
             int endY = Integer.parseInt(endYear);
             for(int year=startY; year<=endY; year++){
                 List<TimeData> timeDataList = baseMapper.rangeTimeData(year + "-01-01 00:00:00", year + "-12-31 23:59:59");
-                timeDataList.get(0).setTimeString(Integer.toString(year));
-                yearDataList.add(timeDataList.get(0));
-                total += timeDataList.get(0).getValue();
+                if(timeDataList.get(0) != null) {
+                    timeDataList.get(0).setTimeString(Integer.toString(year));
+                    yearDataList.add(timeDataList.get(0));
+                    total += timeDataList.get(0).getValue();
+                }
+                else{
+                    TimeData timeData = new TimeData();
+                    timeData.setValue(0F);
+                    timeData.setTimeString(Integer.toString(year));
+                    yearDataList.add(timeData);
+                }
             }
 
             rangeStatisticDTO.setDataList(yearDataList);
@@ -102,9 +110,17 @@ public class WeightStationServiceImpl extends ServiceImpl<WeightStationMapper, W
             for(int i=0; i<monthList.size(); i++){
                 String month = monthList.get(i);
                 List<TimeData> timeDataList = baseMapper.rangeTimeData(MyDateUtils.getFirstAndLastDay(month)[0] + " 00:00:00", MyDateUtils.getFirstAndLastDay(month)[1] + " 23:59:59");
-                timeDataList.get(0).setTimeString(month);
-                monthDataList.add(timeDataList.get(0));
-                total += timeDataList.get(0).getValue();
+                if(timeDataList.get(0) != null){
+                    timeDataList.get(0).setTimeString(month);
+                    monthDataList.add(timeDataList.get(0));
+                    total += timeDataList.get(0).getValue();
+                }
+                else{
+                    TimeData timeData = new TimeData();
+                    timeData.setValue(0F);
+                    timeData.setTimeString(month);
+                    monthDataList.add(timeData);
+                }
             }
 
             rangeStatisticDTO.setDataList(monthDataList);
@@ -139,9 +155,17 @@ public class WeightStationServiceImpl extends ServiceImpl<WeightStationMapper, W
             for(int i=0; i<dateList.size(); i++){
                 String date = dateList.get(i);
                 List<TimeData> timeDataList = baseMapper.rangeTimeData(date + " 00:00:00", date + " 23:59:59");
-                timeDataList.get(0).setTimeString(date);
-                dateDataList.add(timeDataList.get(0));
-                total += timeDataList.get(0).getValue();
+                if(timeDataList.get(0) != null) {
+                    timeDataList.get(0).setTimeString(date);
+                    dateDataList.add(timeDataList.get(0));
+                    total += timeDataList.get(0).getValue();
+                }
+                else{
+                    TimeData timeData = new TimeData();
+                    timeData.setValue(0F);
+                    timeData.setTimeString(date);
+                    dateDataList.add(timeData);
+                }
             }
             rangeStatisticDTO.setDataList(dateDataList);
             rangeStatisticDTO.setTotal(total);

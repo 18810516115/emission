@@ -30,6 +30,10 @@
         default: '#1890ff',
       },
       // update-end--author:liaozhiyang---date:20240407---for：【QQYUN-8762】首页默认及echars颜色调整
+      seriesName: {
+        type: String,
+        default: '柱状图',
+      },
     },
     setup(props) {
       const chartRef = ref<HTMLDivElement | null>(null);
@@ -54,7 +58,7 @@
         },
         series: [
           {
-            name: 'bar',
+            name: props.seriesName,
             type: 'bar',
             data: [],
             color: props.seriesColor,
