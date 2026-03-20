@@ -110,7 +110,7 @@ public class Trade implements Serializable {
     /**接收方*/
     @Schema(description = "接收方")
     @TableField(value = "receiver")
-    private java.lang.Integer receiver;
+    private java.lang.String receiver;
     /**状态码*/
     @Schema(description = "状态码")
     @TableField(value = "datastatus")

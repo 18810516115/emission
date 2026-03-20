@@ -11,7 +11,7 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import org.springframework.format.annotation.DateTimeFormat;
 
 @Data
-@Document(collection = "history") // 映射到 MongoDB 的 history 集合
+@Document(collection = "realtime") // 映射到 MongoDB 的 history 集合
 @Schema(description="历史数据")
 public class Historian {
     /**主键*/
@@ -42,7 +42,7 @@ public class Historian {
     @JsonFormat(timezone = "GMT+8",pattern = "yyyy-MM-dd HH:mm:ss")
     @DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss")
     @Schema(description = "日期时间")
-    @Field("timestamp")
+    @Field("receivedAt")
     private Date datetime;
 
     /**电厂期数*/

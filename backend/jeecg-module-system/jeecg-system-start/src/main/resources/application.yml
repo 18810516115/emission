@@ -4,7 +4,7 @@ spring:
   profiles:
     active: '@profile.name@'
 #文成电厂点位映射表
-emission:
+emission2:
   tags:
     Applications.CommonParts.Scy_NOX_ZS: "氮氧化物"
     Applications.CommonParts.Scy_SO2_ZS: "二氧化硫"
@@ -17,7 +17,7 @@ emission:
     SHZJ..XHF1_ZI_AI: "石灰2"
 
 #东阳电厂点位映射表
-emission2:
+emission:
   tags:
     Applications.CommonParts.YQZX1_12: "1号炉NOX折算值"
     Applications.CommonParts.YQZX2_12: "2号炉NOX折算值"
