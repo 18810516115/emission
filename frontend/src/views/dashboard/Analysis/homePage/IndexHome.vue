@@ -1,7 +1,7 @@
 <template>
   <div class="p-4">
     <ChartGroupCard class="enter-y" :loading="loading" type="chart" v-if="false"/>
-    <RubbishStatistic class="!my-4 enter-y" :loading="loading" style="margin-top: 0px !important;"/>
+    <RubbishStatistic class="!my-4 enter-y" :loading="false" style="margin-top: 0px !important;"/>
     <a-row>
       <a-col :span="24">
         <a-card :loading="loading" :bordered="false" title="烟气排放折算趋势图">
@@ -29,10 +29,6 @@
   const loading = ref(true);
   const { getThemeColor } = useRootSetting();
 
-  setTimeout(() => {
-    loading.value = false;
-  }, 100);
-
   const loginfo = ref({});
   const lineMultiData = ref([]);
   const barMultiData = ref({});
@@ -58,6 +54,7 @@
   }
 
   function emissionInfo(){
+    loading.value = true;
     getEmissionTrend({
       startTime: "2026-01-26 10:03:00",
       endTime: "2026-01-26 14:03:00",
@@ -107,6 +104,7 @@
           });
         }
       }
+      loading.value = false;
     });
   }
 
