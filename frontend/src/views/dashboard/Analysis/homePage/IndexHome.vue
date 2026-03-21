@@ -21,8 +21,9 @@
   import ChartGroupCard from '../components/ChartGroupCard.vue';
   import RubbishStatistic from '../components/RubbishStatistic.vue';
   import LineMulti from '/@/components/chart/LineMulti.vue';
+  import BarMultiGroup from '/@/components/chart/BarMultiGroup.vue';
   import HeadInfo from '/@/components/chart/HeadInfo.vue';
-  import { getLoginfo, getVisitInfo, getEmissionTrend } from '../api.ts';
+  import { getLoginfo, getVisitInfo, getEmissionTrend, getEmissionAverage } from '../api.ts';
   import { useRootSetting } from '/@/hooks/setting/useRootSetting';
 
   const loading = ref(true);
@@ -34,6 +35,7 @@
 
   const loginfo = ref({});
   const lineMultiData = ref([]);
+  const barMultiData = ref({});
 
   function initLogInfo() {
     getLoginfo(null).then((res) => {
@@ -104,6 +106,47 @@
             type: "盐酸"
           });
         }
+      }
+    });
+  }
+
+  function averageInfo(){
+    getEmissionAverage({
+      period: "hour"
+    }).then((res) => {
+      if (res.success) {
+        let rawData = res.result.data;
+        const furnaces = Object.keys(rawData); // 获取炉膛列表 ['furnace1', 'furnace2', 'furnace3']
+        // 获取所有唯一的指标名称 (去重)
+        const indicators = [...new Set(Object.values(rawData).flatMap(Object.keys))];
+        // 构建 series 数组
+        const seriesData = indicators.map(indicator => {
+            return {
+                name: indicator, // 指标名称 (如 "CO")
+                type: 'bar',
+                // 遍历每个炉膛，取出对应指标的值，如果没有则为 0
+                data: furnaces.map(furnace => rawData[furnace][indicator].toFixed(2) || 0)
+            };
+        });
+        let category= [];
+        for(let name of furnaces){
+          if(name == 'furnace1'){
+            category.push("1#锅炉");
+          }
+          else if(name == 'furnace2'){
+            category.push("2#锅炉");
+          }
+          else if(name == 'furnace3'){
+            category.push("3#锅炉");
+          }
+          else if(name == 'furnace4'){
+            category.push("4#锅炉");
+          }
+        }
+        barMultiData.value = {
+          series: seriesData,
+          category: category
+        };
       }
     });
   }

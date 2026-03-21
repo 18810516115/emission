@@ -24,7 +24,7 @@ public class EmissionServiceImpl implements IEmissionService {
 
     @Override
     public JSONObject average(String period){
-        String url = apiUrl + "/dashboard2/get_average";
+        String url = apiUrl + "/dashboard/emission_average?period=" + period;
         JSONObject jsonData = restTemplate.getForObject(url, JSONObject.class);
         return jsonData;
     };

@@ -23,7 +23,7 @@ public class RestTemplateConfig {
     public ClientHttpRequestFactory simpleClientHttpRequestFactory() {
         SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
         //ms毫秒
-        factory.setReadTimeout(5000);
+        factory.setReadTimeout(30000);
         //ms毫秒
         factory.setConnectTimeout(15000);
         return factory;
