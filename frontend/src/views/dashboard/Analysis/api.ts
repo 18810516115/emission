@@ -4,6 +4,7 @@ enum Api {
   loginfo = '/sys/loginfo',
   visitInfo = '/sys/visitInfo',
   emissionTrend = '/wmhb/emission/trend',
+  emissionAverage = '/wmhb/emission/average',
   yearRangeStatistic = '/wmhb/trade/yearRangeStatistic',
   monthRangeStatistic = '/wmhb/trade/monthRangeStatistic',
   dateRangeStatistic = '/wmhb/trade/dateRangeStatistic',
@@ -44,3 +45,8 @@ export const dateRangeStatistic = (params) => defHttp.get({ url: Api.dateRangeSt
  * @param params
  */
 export const garbageTypeData = (params) => defHttp.get({ url: Api.garbageTypeData, params }, { isTransformResponse: false });
+/**
+ * 超低排放平均值
+ * @param params
+ */
+export const getEmissionAverage = (params) => defHttp.get({ url: Api.emissionAverage, params }, { isTransformResponse: false });
